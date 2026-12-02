@@ -17,6 +17,7 @@ import {
   restoreProject,
   setCurrentVersion,
   setPinned,
+  setProjectStatus,
   setTaskDone,
   type ProjectDraft,
 } from './operations'
@@ -127,6 +128,14 @@ describe('Abnahme-Ablauf', () => {
 })
 
 describe('Regeln', () => {
+  it('veröffentlicht nur mit gewähltem Veröffentlichungsbereich', () => {
+    const project = createProject(initialData(), draft())
+    expect(() => setProjectStatus(project.data, project.id, 'veroeffentlicht')).toThrow(/Veröffentlichungsbereich/)
+    const released = createProject(project.data, draft({ title: 'Release', releaseArea: 'records' }))
+    expect(setProjectStatus(released.data, released.id, 'veroeffentlicht').projects.find((p) => p.id === released.id)?.status)
+      .toBe('veroeffentlicht')
+  })
+
   it('erlaubt höchstens drei Fokusprojekte', () => {
     let data = initialData()
     const ids: string[] = []

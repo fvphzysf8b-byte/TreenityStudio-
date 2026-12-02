@@ -196,11 +196,16 @@ export function ProjectDetailView() {
                       }
                     >
                       {PROJECT_STATUSES.filter((s) => s !== 'archiviert').map((s) => (
-                        <option key={s} value={s}>
+                        <option key={s} value={s} disabled={s === 'veroeffentlicht' && !project.releaseArea}>
                           {PROJECT_STATUS_LABEL[s]}
                         </option>
                       ))}
                     </select>
+                    {!project.releaseArea && (
+                      <p className="mt-2 text-xs text-faint">
+                        Für „Veröffentlicht“ zuerst unter „Bearbeiten“ TreenityRecords oder TreenityRadio wählen.
+                      </p>
+                    )}
                   </dd>
                 </div>
               )}
