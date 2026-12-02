@@ -342,7 +342,7 @@ function CompletionForm({ session, onDone }: { session: Session; onDone: () => v
           <select className="input" value={projectStatus} onChange={(e) => setProjectStatus(e.target.value as EditableStatus | '')}>
             <option value="">Unverändert lassen</option>
             {PROJECT_STATUSES.filter((s): s is EditableStatus => s !== 'archiviert').map((s) => (
-              <option key={s} value={s}>
+              <option key={s} value={s} disabled={s === 'veroeffentlicht' && !project.releaseArea}>
                 {PROJECT_STATUS_LABEL[s]}
               </option>
             ))}

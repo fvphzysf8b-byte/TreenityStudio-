@@ -164,6 +164,9 @@ export function updateProject(data: AppData, id: ID, draft: ProjectDraft): AppDa
 }
 
 export function setProjectStatus(data: AppData, id: ID, status: Exclude<ProjectStatus, 'archiviert'>): AppData {
+  const project = requireProject(data, id)
+  if (status === 'veroeffentlicht' && !project.releaseArea)
+    throw new DomainError('Wähle vor der Veröffentlichung TreenityRecords oder TreenityRadio als Veröffentlichungsbereich.')
   return {
     ...data,
     projects: replaceById(data.projects, id, (p) => ({ ...p, status, statusBeforeArchive: null, updatedAt: nowIso() })),
